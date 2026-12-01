@@ -31,6 +31,7 @@ int main(void) {
   print_vs(vtr);
   vector_erase(vtr, 2);
   print_vs(vtr);
+  vector_destroy(&vtr);
   return 0;
 }
 
