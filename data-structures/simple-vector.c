@@ -98,7 +98,7 @@ int vector_get(struct vector *vtr, size_t idx, int *ptr) {
 int vector_set(struct vector *vtr, size_t idx, int value) {
   if (!vtr)
     return 0;
-  if (idx > vtr->size)
+  if (idx >= vtr->size)
     return 0;
 
   vtr->data[idx] = value;
