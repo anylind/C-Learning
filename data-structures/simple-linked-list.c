@@ -10,7 +10,7 @@ struct node {
 struct node *create_node(int);
 int sum(struct node *);
 int length(struct node *);
-void append(struct node **, int);
+int append(struct node **, int);
 void print_list(struct node *);
 void destroy(struct node **);
 
@@ -45,10 +45,16 @@ void print_list(struct node *head) {
   }
 }
 
-void append(struct node **head, int value) {
+int append(struct node **head, int value) {
+  if (!head)
+    return 0;
   if (*head == NULL) {
-    *head = create_node(value);
-    return;
+
+    struct node *new_head = create_node(value);
+    if (!new_head)
+      return 0;
+    *head = new_head;
+    return 1;
   }
 
   struct node *var = *head;
@@ -56,7 +62,7 @@ void append(struct node **head, int value) {
     var = var->next;
   struct node *new = create_node(value);
   if (!new)
-    return;
+    return 0;
 
   new->prev = var;
   var->next = new;

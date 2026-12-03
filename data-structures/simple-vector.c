@@ -31,6 +31,7 @@ int main(void) {
   print_vs(vtr);
   vector_erase(vtr, 2);
   print_vs(vtr);
+  vector_destroy(&vtr);
   return 0;
 }
 
@@ -38,8 +39,9 @@ struct vector *vector_create(size_t initial_capacity) {
   if (initial_capacity == 0)
     initial_capacity = 1;
   struct vector *p = malloc(sizeof(*p));
-  if (!p)
+  if (!p){
     return NULL;
+  }
   p->data = malloc(sizeof(*(p->data)) * initial_capacity);
   if (!p->data) {
     free(p);
