@@ -67,18 +67,7 @@ int append(struct node **head, int value) {
   new->prev = var;
   var->next = new;
 
-  printf("append:\n");
-  if (var->prev)
-    printf("\tprev: %d\n", var->prev->data);
-  else
-    printf("\tprev: NULL\n");
-
-  printf("\tcur: %d\n", var->data);
-
-  if (var->next)
-    printf("\tnext: %d\n", var->next->data);
-  else
-    printf("\tnext: NULL\n");
+  return 1;
 }
 
 int sum(struct node *head) {
