@@ -16,9 +16,22 @@ void destroy(struct node **);
 
 int main(void) {
   struct node *foo = NULL;
-  append(&foo, 10);
-  append(&foo, 20);
-  append(&foo, 30);
+
+  if (!append(&foo, 10)) {
+    fprintf(stderr, "append failed\n");
+    destroy(&foo);
+    return EXIT_FAILURE;
+  }
+  if (!append(&foo, 20)) {
+    fprintf(stderr, "append failed\n");
+    destroy(&foo);
+    return EXIT_FAILURE;
+  }
+  if (!append(&foo, 30)) {
+    fprintf(stderr, "append failed\n");
+    destroy(&foo);
+    return EXIT_FAILURE;
+  }
   print_list(foo);
   printf("Sum: %d\n", sum(foo));
   printf("Length: %d\n", length(foo));
