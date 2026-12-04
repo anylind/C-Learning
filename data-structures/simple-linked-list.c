@@ -71,8 +71,6 @@ int append(struct node **head, int value) {
   new->prev = var;
   var->next = new;
 
-  printf("Appended new node '%d'\n", value);
-
   return 1;
 }
 
@@ -114,13 +112,11 @@ int prepend(struct node **head, int value) {
     return 0;
   if (*head == NULL) {
     *head = new_node;
-    printf("Pre appended node: '%d'\n", value);
     return 1;
   }
   (*head)->prev = new_node;
   new_node->next = *head;
   *head = new_node;
-  printf("Pre appended node: '%d'\n", value);
   return 1;
 }
 
@@ -129,16 +125,14 @@ void print_reverse(struct node *head) {
     while (head->next)
       head = head->next;
 
-  printf("Start reverse.\n");
   while (head != NULL) {
-    printf("\t%d\n", head->data);
+    printf("%d\n", head->data);
     head = head->prev;
   }
-  printf("End reverse.\n");
 }
 
 int remove_node(struct node **head, size_t index) {
-  if (!head)
+  if (head == NULL || *head == NULL)
     return 0;
   size_t count = 0;
   struct node *tmp = *head;
@@ -149,8 +143,6 @@ int remove_node(struct node **head, size_t index) {
   }
   if (count != index)
     return 0;
-
-  printf("removing node: '%d' in index: '%zu'\n", tmp->data, count);
 
   if (!tmp->prev) {
     if (tmp->next) {
