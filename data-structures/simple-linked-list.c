@@ -1,3 +1,4 @@
+#include <assert.h>
 #include <stdio.h>
 #include <stdlib.h>
 
@@ -15,16 +16,13 @@ int prepend(struct node **, int);
 void print_list(struct node *);
 void destroy(struct node **);
 void print_reverse(struct node *);
-int test(struct node *);
+void test(struct node *);
 int remove_node(struct node **, size_t);
 
 int main(void) {
   struct node *foo = NULL;
-  int result = test(foo);
-  if (result == 1)
-    printf("test: OK\n");
-  else
-    return result;
+
+  test(foo);
 
   destroy(&foo);
   printf("foo: %p\n", (void *)foo);
@@ -144,32 +142,19 @@ int remove_node(struct node **head, size_t index) {
   if (count != index)
     return 0;
 
-  if (!tmp->prev) {
-    if (tmp->next) {
-      tmp->next->prev = NULL;
-      struct node *cur_head = tmp->next;
-      free(tmp);
-      *head = cur_head;
+  if (!tmp->prev)
+    *head = tmp->next;
 
-      return 1;
-    }
-    free(tmp);
-    *head = NULL;
-    return 1;
-  }
-
-  if (!tmp->next) {
-    tmp->prev->next = NULL;
-    free(tmp);
-    return 1;
-  }
-  tmp->next->prev = tmp->prev;
-  tmp->prev->next = tmp->next;
+  if (tmp->prev)
+    tmp->prev->next = tmp->next;
+  if (tmp->next)
+    tmp->next->prev = tmp->prev;
   free(tmp);
   return 1;
 }
 
-int test(struct node *foo) {
+void test(struct node *foo) {
+  remove_node(&foo, 0);
   print_list(foo);
   sum(foo);
   length(foo);
@@ -178,20 +163,24 @@ int test(struct node *foo) {
   if (!append(&foo, 20)) {
     fprintf(stderr, "append failed\n");
     destroy(&foo);
-    return EXIT_FAILURE;
+    return;
   }
 
   if (!prepend(&foo, 10)) {
     fprintf(stderr, "preappend failed\n");
     destroy(&foo);
-    return EXIT_FAILURE;
+    return;
   }
   destroy(&foo);
   foo = create_node(10);
   if (!foo) {
     fprintf(stderr, "failed to create node.\n");
-    return EXIT_FAILURE;
+    return;
   }
+  printf("removing idx 0\n");
+  print_list(foo);
+  remove_node(&foo, 0);
+  printf("printing:\n");
   print_list(foo);
   printf("sum rsult: %d\n", sum(foo));
   printf("length result: %d\n", length(foo));
@@ -200,37 +189,56 @@ int test(struct node *foo) {
   if (!append(&foo, 20)) {
     fprintf(stderr, "append failed\n");
     destroy(&foo);
-    return EXIT_FAILURE;
+    return;
   }
 
   if (!prepend(&foo, 30)) {
     fprintf(stderr, "preappend failed\n");
     destroy(&foo);
-    return EXIT_FAILURE;
+    return;
   }
   print_list(foo);
 
   printf("sum rsult: %d\n", sum(foo));
   printf("length result: %d\n", length(foo));
-  if (remove_node(&foo, 2))
-    printf("removed successfuly.\n");
+  printf("removing. idx 1\n");
+  remove_node(&foo, 1);
+  print_list(foo);
 
-  print_reverse(foo);
+  printf("pre appending 40\n");
   if (!prepend(&foo, 40)) {
     fprintf(stderr, "preappend failed\n");
     destroy(&foo);
-    return EXIT_FAILURE;
+    return;
   }
+  printf("pre appending 50\n");
   if (!prepend(&foo, 50)) {
     fprintf(stderr, "preappend failed\n");
     destroy(&foo);
-    return EXIT_FAILURE;
+    return;
   }
-  print_list(foo);
+  remove_node(&foo, 1);
+  assert(foo->data == 50);
+  assert(foo->next->data == 30);
+  assert(foo->next->prev == foo);
+  int result = remove_node(&foo, 100);
+  assert(result == 0);
+  assert(foo != NULL);
+  assert(foo->next != NULL);
+  assert(foo->data == 50);
+  assert(foo->next->data == 30);
+  assert(foo->next->prev == foo);
+  assert(foo->next->next == NULL);
+  printf("removing. idx 0\n");
   remove_node(&foo, 0);
   print_list(foo);
+
+  printf("removing. idx 1\n");
   remove_node(&foo, 1);
   print_list(foo);
+
+  printf("cleared.\n");
   destroy(&foo);
-  return 1;
+  print_list(foo);
+  remove_node(&foo, 1);
 }
