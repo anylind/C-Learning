@@ -11,6 +11,10 @@ int main(int argc, char *argv[]) {
     return 1;
   }
   FILE *file = fopen(argv[2], "rb");
+  if (!file) {
+    perror("my-grep");
+    return 1;
+  }
   unsigned char *line_addr = NULL;
 
   fseek(file, 0, SEEK_END);
@@ -60,10 +64,11 @@ void check_line(char *word, size_t word_len, unsigned char *line) {
 
   while (line[count] != '\n' && line[count] != '\0') {
 
-      if (strncmp(line + count, word, word_len) == 0){
-          printf("%s", line);
+    if (strncmp(line + count, word, word_len) == 0) {
+      printf("%s", line);
 
-      break;}
+      break;
+    }
 
     ++count;
   }
