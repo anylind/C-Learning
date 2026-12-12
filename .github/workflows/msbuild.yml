@@ -1,44 +1,48 @@
-# This workflow uses actions that are not certified by GitHub.
-# They are provided by a third-party and are governed by
-# separate terms of service, privacy policy, and support
-# documentation.
-
-name: MSBuild
+name: C CI
 
 on:
   push:
-    branches: [ "main" ]
+    branches: ["main"]
   pull_request:
-    branches: [ "main" ]
-
-env:
-  # Path to the solution file relative to the root of the project.
-  SOLUTION_FILE_PATH: .
-
-  # Configuration type to build.
-  # You can convert this to a build matrix if you need coverage of multiple configuration types.
-  # https://docs.github.com/actions/learn-github-actions/managing-complex-workflows#using-a-build-matrix
-  BUILD_CONFIGURATION: Release
+    branches: ["main"]
 
 permissions:
   contents: read
 
 jobs:
   build:
-    runs-on: windows-latest
+    name: Build and syntax-check (GCC)
+    runs-on: ubuntu-latest
 
     steps:
-    - uses: actions/checkout@v4
+      - name: Check out repository
+        uses: actions/checkout@v4
 
-    - name: Add MSBuild to PATH
-      uses: microsoft/setup-msbuild@v1.0.2
+      - name: Install build tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install --yes build-essential
 
-    - name: Restore NuGet packages
-      working-directory: ${{env.GITHUB_WORKSPACE}}
-      run: nuget restore ${{env.SOLUTION_FILE_PATH}}
+      - name: Syntax-check standalone C programs
+        shell: bash
+        run: |
+          set -euo pipefail
 
-    - name: Build
-      working-directory: ${{env.GITHUB_WORKSPACE}}
-      # Add additional options to the MSBuild command line here (like platform or verbosity level).
-      # See https://docs.microsoft.com/visualstudio/msbuild/msbuild-command-line-reference
-      run: msbuild /m /p:Configuration=${{env.BUILD_CONFIGURATION}} ${{env.SOLUTION_FILE_PATH}}
+          while IFS= read -r -d '' source; do
+            echo "::group::Checking $source"
+            gcc -std=c11 -Wall -Wextra -Wpedantic \
+              -Ifile-io/memory-noteboke/include \
+              -Ifile-io/pass-database/include \
+              -fsyntax-only "$source"
+            echo "::endgroup::"
+          done < <(
+            find data-structures file-io memory misc -name '*.c' -print0 \
+              ! -path 'file-io/memory-noteboke/*' \
+              ! -path 'file-io/pass-database/*'
+          )
+
+      - name: Build memory-noteboke
+        run: make -C file-io/memory-noteboke clean all
+
+      - name: Build pass-database
+        run: make -C file-io/pass-database clean all
