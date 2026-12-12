@@ -23,7 +23,7 @@ int main(int argc, char *argv[]) {
   last_line = len / 16 * 16;
   int last_len = len - last_line;
 
-  printf("%#08lx  ", ftell(file));
+  printf("%08lx  ", ftell(file));
   while (fread(&c, sizeof c, 1, file) == 1) {
     len = ftell(file);
     printf("%02x ", c);
@@ -36,17 +36,17 @@ int main(int argc, char *argv[]) {
       char_representation(chars, 0);
       printf("|");
 
-      printf("\n%#08lx  ", len);
+      printf("\n%08lx  ", len);
     }
   }
   if (i) {
-    for (int i = 0; i < (16 - last_len); ++i)
+    for (int pad = 0; pad < (16 - last_len); ++pad)
       printf("   ");
     printf("|");
     char_representation(chars, last_len);
     printf("|");
 
-    printf("\n%#08lx\n", ftell(file));
+    printf("\n%08lx\n", ftell(file));
   }
   printf("\n");
   fclose(file);
