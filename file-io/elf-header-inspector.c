@@ -64,15 +64,15 @@ char *store_header(FILE *file) {
     return 0;
   }
   size_t byte_size = sizeof(*header);
-  int filed_size[14] = {16, 2, 2, 4, 8, 8, 8, 4, 2, 2, 2, 2, 2, 2};
+  int field_sizes[14] = {16, 2, 2, 4, 8, 8, 8, 4, 2, 2, 2, 2, 2, 2};
   int idx = 0;
   for (int i = 0; i < 14; ++i) {
-    if (fread(header + idx, byte_size, filed_size[i], file) == 1) {
+    if (fread(header + idx, byte_size, field_sizes[i], file) != field_sizes[i]) {
       perror("fread");
       free(header);
       return NULL;
     }
-    idx += filed_size[i];
+    idx += field_sizes[i];
   }
 
   return header;
