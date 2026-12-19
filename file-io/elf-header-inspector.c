@@ -1,9 +1,19 @@
 #include <stdint.h>
 #include <stdio.h>
 #include <stdlib.h>
+#include <string.h>
+
+struct header {
+  struct header *next;
+  char *field;
+  char *value;
+};
 
 long get_file_size(FILE *);
-int validate_elf(unsigned char *, int);
+int validate_elf(FILE *, struct header *);
+int validate_e_ident(FILE *, struct header *);
+struct header *init_header(struct header *, char *, char *);
+struct header *append_field(struct header *, char *, char *);
 
 int main(int argc, char **argv) {
   if (argc != 2) {
@@ -28,6 +38,9 @@ int main(int argc, char **argv) {
     return EXIT_FAILURE;
   }
 
+  struct header new_header = {NULL, NULL, NULL};
+  validate_elf(file, &new_header);
+
   fclose(file);
   return EXIT_SUCCESS;
 }
@@ -50,9 +63,54 @@ long get_file_size(FILE *file) {
   return len;
 }
 
-int validate_elf(unsigned char *header, int head_size) {
-  size_t field_sizes[] = {4, 1, 1, 1, 1, 1, 7, 2, 2, 4,
-                          4, 4, 4, 4, 2, 2, 2, 2, 2, 2};
+struct header *init_header(struct header *head, char *field_n, char *value_n) {
+  head->field = calloc(strlen(field_n) + 1, sizeof(*field_n));
+  if (!head->field) {
+    perror("calloc");
+    return NULL;
+  }
+  head->value = calloc(strlen(value_n) + 1, sizeof(*value_n));
+  if (!head->value) {
+    perror("calloc");
+    return NULL;
+  }
+  strncpy(head->field, field_n, strlen(field_n));
+  strncpy(head->value, value_n, strlen(value_n));
+  return head;
+}
 
+struct header *append_field(struct header *head, char *field_n, char *value_n) {
+  head->next = calloc(1, sizeof(struct header));
+  if (!head->next) {
+    perror("calloc");
+    return NULL;
+  }
+  head->field = calloc(strlen(field_n) + 1, sizeof(*field_n));
+  if (!head->field) {
+    perror("calloc");
+    return NULL;
+  }
+  head->value = calloc(strlen(value_n) + 1, sizeof(*value_n));
+  if (!head->value) {
+    perror("calloc");
+    return NULL;
+  }
+  strncpy(head->field, field_n, strlen(field_n));
+  strncpy(head->value, value_n, strlen(value_n));
+  return head->next;
+}
+
+int validate_elf(FILE *file, struct header *head) {
+  validate_e_ident(file, head);
   return 1;
+}
+
+int validate_e_ident(FILE *file, struct header *head) {
+  uint32_t ei_mag = 0x464c457f;
+  uint32_t ei_mag_cmp = 0;
+  if (fread(&ei_mag_cmp, sizeof(ei_mag_cmp), 1, file) != 1) {
+    perror("fread");
+    return 0;
+  }
+  return 64;
 }
