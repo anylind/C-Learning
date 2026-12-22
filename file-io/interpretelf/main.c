@@ -1,4 +1,5 @@
 #include "field_parser.h"
+#include "field_print.h"
 #include "read_header.h"
 #include <stdlib.h>
 
@@ -16,7 +17,12 @@ int main(int argc, char **argv) {
 
   unsigned char *header = read_header(file);
 
-  field_parser(header);
+  if (!field_parser(header)) {
+    fclose(file);
+    return EXIT_FAILURE;
+  }
+
+  field_print(header);
 
   fclose(file);
   return EXIT_SUCCESS;

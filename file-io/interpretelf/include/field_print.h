@@ -1,0 +1,6 @@
+#include <stdint.h>
+#include <stdio.h>
+
+int field_print(const unsigned char *);
+void pe_ident(const unsigned char *);
+void pe_type(const unsigned char *);

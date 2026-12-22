@@ -1,6 +1,6 @@
 #include <stdio.h>
 
-int ve_ident(unsigned char *header) {
+int ve_ident(const unsigned char *header) {
   unsigned char ei_mag[] = {0x7f, 0x45, 0x4c, 0x46};
   for (size_t i = 0x00; i < 0x04; ++i) {
     if (header[i] != ei_mag[i]) {
