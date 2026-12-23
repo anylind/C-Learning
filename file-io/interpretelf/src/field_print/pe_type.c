@@ -1,47 +1,40 @@
 #include "field_print.h"
 
 void pe_type(const unsigned char *header) {
-  uint8_t fve_type[2];
-  fve_type[0x00] = header[0x11];
-  fve_type[0x01] = header[0x10];
-  if (header[0x05] == 0x02) {
-    fve_type[0x00] = header[0x10];
-    fve_type[0x01] = header[0x11];
-  }
-  uint8_t e_type_values[9][2] = {{0x00, 0x00}, {0x00, 0x01}, {0x00, 0x02},
-                                 {0x00, 0x03}, {0x00, 0x04}, {0xfe, 0x00},
-                                 {0xfe, 0xff}, {0xff, 0x00}, {0xff, 0xff}};
+  uint64_t decode_type;
+  make_sure_endianess(header, 2, 0x10, &decode_type);
 
-  uint8_t value = 0;
-  for (int i = 0; i < 9; ++i) {
-    if (fve_type[0x00] == e_type_values[i][0x00])
-      if (fve_type[0x01] == e_type_values[i][0x01])
-        value = i;
+  if (!make_sure_endianess(header, 2, 0x10, &decode_type))
+    return;
+  uint16_t type = (uint16_t)decode_type;
+  printf("  Type:                              ");
+  if (type < 0x0005) {
+    switch (type) {
+    case 0x0000:
+      printf("Unknown\n");
+      break;
+    case 0x0001:
+      printf("Relocatable file\n");
+      break;
+    case 0x0002:
+      printf("Executable file\n");
+      break;
+    case 0x0003:
+      printf("Shared object file (ET_DYN)\n");
+      break;
+    case 0x0004:
+      printf("Core file\n");
+      break;
+    }
+    return;
+  }
+  if (type <= 0xfeff && type >= 0xfe00) {
+    printf("Operating system specific: (%x)\n", type);
+    return;
   }
 
-  printf("Type:                              ");
-  switch (value) {
-  case 0:
-    printf("Unknown\n");
-    break;
-  case 1:
-    printf("Relocatable file\n");
-    break;
-  case 2:
-    printf("Executable file\n");
-    break;
-  case 3:
-    printf("DYN (Position-Independent Executable file)\n");
-    break;
-  case 4:
-    printf("Core file\n");
-    break;
-  case 5:
-  case 6:
-    printf("Operating system specific\n");
-    break;
-  case 7:
-  case 8:
-    printf("Processor specific.\n");
+  if (type >= 0xff00) {
+    printf("Processor Specific: (%x)\n", type);
+    return;
   }
 }

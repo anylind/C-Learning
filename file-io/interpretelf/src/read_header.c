@@ -3,6 +3,7 @@
 
 unsigned char *read_header(FILE *file) {
   unsigned char *header = calloc(52, sizeof(*header));
+  void *tmp;
   if (!header) {
     perror("calloc");
     return NULL;
@@ -21,7 +22,7 @@ unsigned char *read_header(FILE *file) {
   case 0x01:
     return header;
   case 0x02:
-    unsigned char *tmp = realloc(header, 64);
+    tmp = realloc(header, 64);
     if (!tmp) {
       perror("realloc");
       free(header);

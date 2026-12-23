@@ -1,5 +1,6 @@
 #ifndef FIELD_PARSER_H
 #define FIELD_PARSER_H
+#include "read_header.h"
 #include <stdint.h>
 #include <stdio.h>
 

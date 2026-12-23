@@ -1,26 +1,26 @@
 #include "field_print.h"
 
 void pe_ident(const unsigned char *header) {
-  printf("Magic:     ");
+  printf("  Magic:     ");
   for (int i = 0; i < 16; ++i)
     printf("%02x ", header[i]);
   printf("\n");
 
   if (header[0x04] == 0x01)
-    printf("Class:                             ELF32\n");
+    printf("  Class:                             ELF32\n");
   else {
-    printf("Class:                             ELF64\n");
+    printf("  Class:                             ELF64\n");
   }
 
   if (header[0x05] == 0x01)
     printf(
-        "Data:                              2's complement, little endian\n");
+        "  Data:                              2's complement, little endian\n");
   else {
-    printf("Data:                              2's complement, big endian\n");
+    printf("  Data:                              2's complement, big endian\n");
   }
-  printf("Version:                           %u\n", header[0x06]);
+  printf("  Version:                           %u\n", header[0x06]);
 
-  printf("OS/ABI:                            ");
+  printf("  OS/ABI:                            ");
   switch (header[0x07]) {
   case 0x00:
     printf("UNIX - System V\n");
@@ -77,5 +77,5 @@ void pe_ident(const unsigned char *header) {
     printf("Stratus Technologies OpenVOS\n");
   }
 
-  printf("ABI Version:                       %u\n", header[0x08]);
+  printf("  ABI Version:                       %u\n", header[0x08]);
 }

@@ -16,14 +16,20 @@ int main(int argc, char **argv) {
   }
 
   unsigned char *header = read_header(file);
+  if (!header) {
+    fclose(file);
+    return EXIT_FAILURE;
+  }
 
   if (!field_parser(header)) {
     fclose(file);
+    free(header);
     return EXIT_FAILURE;
   }
 
   field_print(header);
 
   fclose(file);
+  free(header);
   return EXIT_SUCCESS;
 }

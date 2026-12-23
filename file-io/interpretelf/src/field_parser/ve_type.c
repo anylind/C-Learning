@@ -2,23 +2,20 @@
 
 int ve_type(const unsigned char *header) {
 
-  uint8_t fve_type[2];
-  fve_type[0x00] = header[0x11];
-  fve_type[0x01] = header[0x10];
-  if (header[0x05] == 0x02) {
-    fve_type[0x00] = header[0x10];
-    fve_type[0x01] = header[0x11];
-  }
-  uint8_t e_type_values[9][2] = {{0x00, 0x00}, {0x00, 0x01}, {0x00, 0x02},
-                                 {0x00, 0x03}, {0x00, 0x04}, {0xfe, 0x00},
-                                 {0xfe, 0xff}, {0xff, 0x00}, {0xff, 0xff}};
+  uint64_t decode_type;
+  if (!make_sure_endianess(header, 2, 0x10, &decode_type))
+    goto FAIL_EXIT;
 
-  for (int i = 0; i < 9; ++i) {
-    if (fve_type[0x00] == e_type_values[i][0x00])
-      if (fve_type[0x01] == e_type_values[i][0x01])
-        return 1;
-  }
+  uint16_t type = (uint16_t)decode_type;
+  if (type < 0x0005)
+    return 1;
+  if (type <= 0xfeff && type >= 0xfe00)
+    return 1;
 
-  fprintf(stderr, "Thsi is not a ELF file\n");
+  if (type >= 0xff00)
+    return 1;
+
+FAIL_EXIT:
+  fprintf(stderr, "UnKnown Type.\n");
   return 0;
 }
