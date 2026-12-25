@@ -36,9 +36,11 @@ jobs:
               -fsyntax-only "$source"
             echo "::endgroup::"
           done < <(
-            find data-structures file-io memory misc -name '*.c' -print0 \
+            find data-structures file-io memory misc -name '*.c' \
               ! -path 'file-io/memory-noteboke/*' \
-              ! -path 'file-io/pass-database/*'
+              ! -path 'file-io/pass-database/*' \
+              ! -path 'file-io/interpretelf/*' \
+              -print0
           )
 
       - name: Build memory-noteboke
@@ -46,3 +48,6 @@ jobs:
 
       - name: Build pass-database
         run: make -C file-io/pass-database clean all
+
+      - name: Build interpretelf
+        run: make -C file-io/interpretelf clean all
