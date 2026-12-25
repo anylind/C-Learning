@@ -7,5 +7,6 @@
 int field_parser(const unsigned char *);
 int ve_ident(const unsigned char *);
 int ve_type(const unsigned char *);
+int ve_machine(const unsigned char *);
 
 #endif
