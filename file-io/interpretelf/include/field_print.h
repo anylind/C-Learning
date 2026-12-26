@@ -6,3 +6,4 @@ int field_print(const unsigned char *);
 void pe_ident(const unsigned char *);
 void pe_type(const unsigned char *);
 void pe_machine(const unsigned char *);
+void pe_version(const unsigned *);
