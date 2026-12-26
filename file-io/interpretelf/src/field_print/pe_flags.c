@@ -8,6 +8,6 @@ void pe_flags(const unsigned char *header) {
   uint64_t decode_flags;
   if (!make_sure_endianess(header, 4, offset, &decode_flags))
     return;
-  uint32_t ehsize = (uint32_t)decode_flags;
-  printf("  Flags:                             0x%08" PRIx32 "\n", ehsize);
+  uint32_t flags = (uint32_t)decode_flags;
+  printf("  Flags:                             0x%08" PRIx32 "\n", flags);
 }
