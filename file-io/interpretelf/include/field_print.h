@@ -10,3 +10,6 @@ void pe_machine(const unsigned char *);
 void pe_version(const unsigned char *);
 void pe_entry(const unsigned char *);
 void pe_phoff(const unsigned char *);
+void pe_shoff(const unsigned char *);
+void pe_flags(const unsigned char *);
+void pe_ehsize(const unsigned char *);
