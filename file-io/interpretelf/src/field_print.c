@@ -6,6 +6,7 @@ int field_print(const unsigned char *header) {
   pe_type(header);
   pe_machine(header);
   pe_version(header);
+  pe_entry(header);
 
   return 1;
 }

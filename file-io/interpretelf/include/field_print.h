@@ -1,4 +1,5 @@
 #include "read_header.h"
+#include <inttypes.h>
 #include <stdint.h>
 #include <stdio.h>
 
@@ -7,3 +8,4 @@ void pe_ident(const unsigned char *);
 void pe_type(const unsigned char *);
 void pe_machine(const unsigned char *);
 void pe_version(const unsigned char *);
+void pe_entry(const unsigned char *);
