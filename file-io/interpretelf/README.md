@@ -23,5 +23,5 @@ This is an simple ELF (Executable and Linkable File) header interpreter.
   Section header string table index: 5
   ```
   
- -- This project can interpret either 32- and 64-bit programs.
- -- This project can interpret either liitle- and big-endian byte ordering.
+ - This project can interpret either 32- and 64-bit programs.
+ - This project can interpret either liitle- and big-endian byte ordering.
