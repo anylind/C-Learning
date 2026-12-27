@@ -21,6 +21,7 @@ This is an simple ELF (Executable and Linkable File) header interpreter.
   Size of section headers:           40 (bytes)
   Number of section headers:         6
   Section header string table index: 5
-
+  ```
+  
  -- This project can interpret either 32- and 64-bit programs.
  -- This project can interpret either liitle- and big-endian byte ordering.
