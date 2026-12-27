@@ -11,6 +11,11 @@ int field_print(const unsigned char *header) {
   pe_shoff(header);
   pe_flags(header);
   pe_ehsize(header);
+  pe_phentsize(header);
+  pe_phnum(header);
+  pe_shentsize(header);
+  pe_shnum(header);
+  pe_shstrndx(header);
 
   return 1;
 }

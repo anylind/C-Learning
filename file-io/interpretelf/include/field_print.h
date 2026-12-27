@@ -13,3 +13,8 @@ void pe_phoff(const unsigned char *);
 void pe_shoff(const unsigned char *);
 void pe_flags(const unsigned char *);
 void pe_ehsize(const unsigned char *);
+void pe_phentsize(const unsigned char *);
+void pe_phnum(const unsigned char *);
+void pe_shentsize(const unsigned char *);
+void pe_shnum(const unsigned char *);
+void pe_shstrndx(const unsigned char *);

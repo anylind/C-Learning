@@ -11,13 +11,13 @@ SOURCES := main.c $(shell find src -type f -name '*.c')
 
 OBJECTS := $(patsubst %.c,build/%.o,$(SOURCES))
 DEPENDS := $(OBJECTS:.o=.d)
-
+LDFLAGS ?=
 .PHONY: all clean
 
 all: $(TARGET)
 
 $(TARGET): $(OBJECTS)
-	$(CC) $(OBJECTS) -o $@
+	$(CC) $(LDFLAGS) $(OBJECTS) -o $@
 
 build/%.o: %.c
 	mkdir -p $(dir $@)

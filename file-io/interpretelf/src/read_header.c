@@ -9,14 +9,12 @@ unsigned char *read_header(FILE *file) {
     return NULL;
   }
   if (fread(header, sizeof(*header), 52, file) != 52) {
-    if (ferror(file)) {
+    if (ferror(file))
       perror("fread");
-      return NULL;
-    }
-    if (feof(file)) {
-      fprintf(stderr, "This is not an ELF file\n");
-      return NULL;
-    }
+    else
+      fprintf(stderr, "Incomplete ELF header\n");
+    free(header);
+    return NULL;
   }
   switch (header[4]) {
   case 0x01:
@@ -32,17 +30,16 @@ unsigned char *read_header(FILE *file) {
     break;
   default:
     fprintf(stderr, "This is not an ELF file\n");
+    free(header);
     return NULL;
   }
   if (fread(header + 52, sizeof(*header), 12, file) != 12) {
-    if (ferror(file)) {
+    if (ferror(file))
       perror("fread");
-      return NULL;
-    }
-    if (feof(file)) {
-      fprintf(stderr, "This is not an ELF file\n");
-      return NULL;
-    }
+    else
+      fprintf(stderr, "Incomplete ELF header\n");
+    free(header);
+    return NULL;
   }
 
   return header;
